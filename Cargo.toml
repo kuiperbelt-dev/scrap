@@ -1,0 +1,32 @@
+[package]
+name = "scrap-core"
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+description = "Live cards that apps can show each other, over D-Bus and the clipboard"
+repository = "https://github.com/kuiperbelt-dev/scrap"
+publish = false
+
+[features]
+default = ["cli"]
+# The `scrap` shell command, with its clipboard access.
+cli = ["dep:clap", "dep:wl-clipboard-rs", "tokio/macros", "tokio/rt-multi-thread", "tokio/process", "tokio/signal", "tokio/io-util"]
+
+[dependencies]
+futures-util = { version = "0.3", default-features = false, features = ["std", "async-await-macro"] }
+base64 = "0.22"
+jiff = { version = "0.2", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt", "sync", "time"] }
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+clap = { version = "4", features = ["derive"], optional = true }
+wl-clipboard-rs = { version = "0.9", optional = true }
+
+[dev-dependencies]
+tempfile = "3"
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[[bin]]
+name = "scrap"
+required-features = ["cli"]
